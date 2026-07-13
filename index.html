@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>IT Company Management System</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f2f5f9;
+}
+
+header{
+    background:#1e3a8a;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    width:80%;
+    margin:auto;
+}
+
+.box{
+    background:white;
+    padding:20px;
+    margin:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+
+input,button{
+    padding:10px;
+    margin:5px;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+
+button:hover{
+    background:#1d4ed8;
+}
+
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+td,th{
+    border:1px solid black;
+    padding:10px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>IT Company Management System</h1>
+
+<p>Employee | Project | Attendance Management</p>
+
+</header>
+
+
+
+<div class="container">
+
+
+<div class="box">
+
+<h2>Add Employee</h2>
+
+
+<input id="ename" placeholder="Employee Name">
+
+<input id="role" placeholder="Job Role">
+
+<input id="dept" placeholder="Department">
+
+
+<button onclick="addEmployee()">
+Add Employee
+</button>
+
+
+</div>
+
+
+
+
+<div class="box">
+
+<h2>Create Project</h2>
+
+
+<input id="pname" placeholder="Project Name">
+
+<input id="team" placeholder="Team Name">
+
+
+<button onclick="addProject()">
+Create Project
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="box">
+
+<h2>Attendance</h2>
+
+
+<input id="emp" placeholder="Employee Name">
+
+
+<button onclick="attendance()">
+Mark Present
+</button>
+
+
+</div>
+
+
+
+
+<div class="box">
+
+<h2>Company Data</h2>
+
+<button onclick="showData()">
+View Data
+</button>
+
+
+<table id="table">
+
+</table>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+<script>
+
+
+function addEmployee(){
+
+fetch("/add_employee",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+name:
+document.getElementById("ename").value,
+
+role:
+document.getElementById("role").value,
+
+department:
+document.getElementById("dept").value
+
+})
+
+})
+
+.then(res=>res.json())
+
+.then(data=>{
+
+alert(data.message);
+
+});
+
+}
+
+
+
+
+
+function addProject(){
+
+
+fetch("/add_project",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+name:
+document.getElementById("pname").value,
+
+team:
+document.getElementById("team").value
+
+})
+
+})
+
+
+.then(res=>res.json())
+
+.then(data=>{
+
+alert(data.message);
+
+});
+
+
+}
+
+
+
+
+
+function attendance(){
+
+
+fetch("/attendance",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+employee:
+document.getElementById("emp").value,
+
+status:"Present"
+
+})
+
+})
+
+
+.then(res=>res.json())
+
+.then(data=>{
+
+alert(data.message);
+
+});
+
+
+}
+
+
+
+
+
+function showData(){
+
+
+fetch("/data")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+
+let table=document.getElementById("table");
+
+
+table.innerHTML=
+`
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Role</th>
+<th>Department</th>
+</tr>
+`;
+
+
+data.employees.forEach(e=>{
+
+
+table.innerHTML+=
+
+`
+<tr>
+
+<td>${e.id}</td>
+
+<td>${e.name}</td>
+
+<td>${e.role}</td>
+
+<td>${e.department}</td>
+
+</tr>
+
+`
+
+});
+
+
+});
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
